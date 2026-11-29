@@ -1,0 +1,1 @@
+D:\Programs\MultiMC\MultiMC.exe -l "1.20.12" -w "Slenderman"

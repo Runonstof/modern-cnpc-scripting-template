@@ -239,6 +239,12 @@ If a `/js` snippet is more than a one-liner, save it under `.agent/` (see **Scra
 
 When you spawn an entity through `execute.js` (`js` or `command`), return its UUID in the expression result (for example `npc.getUUID()`). Keep that UUID in the conversation so later `/js` can look the entity up with `world.getEntity(uuid)` instead of guessing from look-target or nearby entities.
 
+## Starting the world
+
+To start the world, you can use the `bin/start-world.bat` script.
+This script will start Minecraft and immediately open the world.
+Use this if Minecraft is not already running.
+
 ## Development Cycle
 
 Whenever you make changes to the scripts, build only the entry points you touched:
