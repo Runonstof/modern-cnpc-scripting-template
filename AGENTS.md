@@ -91,10 +91,20 @@ The folder structure is as follows:
 - `docs-llm`: Scraped API reference. Prefer `node bin/get-class-info.js` over opening these files. If you must read markdown, start at `docs-llm/index.md` or `docs-llm/customnpcs/events.md`. Never load `docs-llm/api.json` into context.
 - `CAVEATS.md`: CustomNPCs quirks (display vs NBT, `reset()`, clones). See **CustomNPCs** above.
 - `KNOWN_RECIPES.md`: Look-at, spawn-at-look, skins, attach scripts. Read that instead of rediscovering via `execute.js` or old `.agent/spawn-*.js`.
+- `GAME_PLANNING.md`: Architecture, anti-bottleneck rules, and pre-verified `1.20.1` recipes (`Load My Resources`, `scripted_item`, fast voxel placement, multi-wave subagents) for authoring or executing full game plans under `plans/`.
+- `plans`: Multi-agent game remake execution plans (e.g. `plans/SLENDERMAN.md`).
 - `bin`: Project CLI helpers. Talk to the running world with `node bin/execute.js` (see **In-game CLI**). Look up types with `node bin/get-class-info.js <name|fqn|package|source> [...]` (PowerShell and WSL). Exact case-insensitive match on name, fqn, package, or source; prints compact Markdown (full type, package type list, or source package index). Never load `mcp/1.20.1.tiny` (or any other `.tiny` mapping file); always use `node bin/mcp.js` as described in **Minecraft obfuscation**.
 - `.agent`: Agent scratchpad. See **Scratchpad (`.agent`)** below.
 
 So its important to note that `ecmascript/` should not be modified manually.
+
+## Game Plans & Multi-Agent Throughput
+
+Whenever you **create a new game plan** (`plans/<GAME>.md`) or **execute a multi-subagent build** (maps in a void world, custom NPCs, weapons, waves, mods, audio/textures), **read [GAME_PLANNING.md](GAME_PLANNING.md) first** and enforce its core throughput rules:
+
+- **Max `20 KB` (`~500` lines) per `Write` call**: Never generate `50–90 KB` monolithic builder or QA files in a single turn (prevents multi-minute token streams, context compaction, and `[resource_exhausted]` API stalls). Split room/landmark builders (`<= 3–5` structures per file) and QA gates (`.agent/qa/gate-01.js` .. `gate-N.js`).
+- **Split `map-spec.json` (`< 15 KB`) vs `map-bulk.json`**: Keep landmark/room/spawner specs small for `1`-call LLM reads; put large tree/tile arrays in `map-bulk.json` for `fs.readFileSync` only.
+- **Batch lookups & `/js` probes**: Combine `node bin/mcp.js ...` and `node bin/get-class-info.js ...` arguments into single calls, and test unknown in-game mechanics in one `.agent/probe-*.js` script rather than `20+` sequential Shell turns.
 
 ## Token hygiene
 
