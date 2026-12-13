@@ -20,12 +20,15 @@
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-typescript": "^12.3.0",
     "cheerio": "^1.2.0",
-    "glob": "^13.0.6",
+    "glob": "^15.0.3",
     "rollup": "^2.80.0",
     "typescript": "^5.9.3"
   },
   "dependencies": {
     "@babel/preset-env": "^7.29.7",
     "tslib": "^2.8.1"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }
