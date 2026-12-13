@@ -255,6 +255,9 @@ To start the world, you can use the `bin/start-world.bat` script.
 This script will start Minecraft and immediately open the world.
 Use this if Minecraft is not already running.
 
+Starting usually takes around a minute or two, but you can already start probing the world if it started. If the world didn't start and Minecraft is still not running, it might have crashed, and you need to check the crash logs.
+This can happen usually when you install a new mod or when you edit some configurations.
+
 ## Development Cycle
 
 Whenever you make changes to the scripts, build only the entry points you touched:
